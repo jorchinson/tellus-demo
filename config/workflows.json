@@ -1,0 +1,41 @@
+{
+  "workflows": [
+    {
+      "id": "listing_creation",
+      "company": "summit-realty",
+      "name": "Create Luxury Listing",
+      "orchestration": "sequential",
+      "task": "Create a luxury waterfront condo listing that appeals to investors",
+      "inputExample": {
+        "property": "3BR/2BA waterfront condo",
+        "price": "$1.2M",
+        "location": "Pacific Heights, Vancouver"
+      }
+    },
+    {
+      "id": "quarterly_update",
+      "company": "wealth-compass",
+      "name": "Generate Quarterly Update",
+      "orchestration": "parallel_then_sequential",
+      "task": "Generate quarterly market update for a client",
+      "inputExample": {
+        "client": "Michael Chen",
+        "aum": "$2.4M",
+        "period": "Q1 2025"
+      }
+    },
+    {
+      "id": "project_proposal",
+      "company": "studio-arch",
+      "name": "Design Project Proposal",
+      "orchestration": "sequential",
+      "task": "Design a sustainable office renovation project proposal",
+      "inputExample": {
+        "space": "2,400 sq ft open-plan office",
+        "budget": "CAD $180,000",
+        "timeline": "16 weeks",
+        "location": "Gastown, Vancouver"
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "companies": [
+    {
+      "id": "summit-realty",
+      "name": "Summit Realty Group",
+      "industry": "Luxury Real Estate",
+      "voice": "Aggressive, data-driven, investment-focused",
+      "expertise": "Market analysis, comparable properties, ROI projections",
+      "accentColor": "amber",
+      "orchestration": "sequential",
+      "taskDescription": "Create a luxury waterfront condo listing that appeals to investors",
+      "taskInput": {
+        "property": "3BR/2BA waterfront condo",
+        "price": "$1.2M",
+        "location": "Pacific Heights, Vancouver"
+      },
+      "agentIds": ["market_intelligence", "listing_specialist"],
+      "sampleFile": "summit_brand_guidelines.md",
+      "mementoRules": [
+        {
+          "id": "market_data",
+          "label": "Always include comparable market data",
+          "description": "Cite specific comparable sales, price ranges, and market statistics in every output.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "roi_emphasis",
+          "label": "Emphasize ROI potential & appreciation trends",
+          "description": "Frame every property feature in terms of investment return and appreciation trajectory.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "metric_system",
+          "label": "Use metric system (sq meters)",
+          "description": "Always express measurements in square metres and kilometres, never imperial.",
+          "defaultEnabled": true
+        }
+      ]
+    },
+    {
+      "id": "wealth-compass",
+      "name": "Wealth Compass Advisors",
+      "industry": "Wealth Management",
+      "voice": "Sophisticated, fiduciary-responsible, analytical",
+      "expertise": "Portfolio optimization, macro analysis, client communication",
+      "accentColor": "blue",
+      "orchestration": "parallel_then_sequential",
+      "taskDescription": "Generate quarterly market update for a client",
+      "taskInput": {
+        "client": "Michael Chen",
+        "aum": "$2.4M",
+        "period": "Q1 2025"
+      },
+      "parallelAgentIds": ["portfolio_analysis", "market_intelligence_wc"],
+      "sequentialAgentId": "client_advisor",
+      "sampleFile": "wealth_compass_brand_guidelines.md",
+      "mementoRules": [
+        {
+          "id": "cite_metrics",
+          "label": "Always cite specific performance metrics",
+          "description": "Include exact percentage returns, basis points, and index levels — never approximate.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "lead_performance",
+          "label": "Lead with portfolio performance",
+          "description": "Open every client communication with portfolio results before market context.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "plain_english",
+          "label": "Plain English — define all jargon",
+          "description": "Define financial terms immediately after use. No unexplained acronyms.",
+          "defaultEnabled": true
+        }
+      ]
+    },
+    {
+      "id": "apex-capital",
+      "name": "Apex Capital Partners",
+      "industry": "Private Equity",
+      "voice": "Decisive, data-driven, risk-aware",
+      "expertise": "M&A due diligence, financial analysis, legal risk, market positioning",
+      "accentColor": "violet",
+      "orchestration": "parallel_then_sequential",
+      "taskDescription": "Run full M&A due diligence on a SaaS acquisition target",
+      "taskInput": {
+        "company": "Helix AI",
+        "sector": "B2B SaaS / AI Infrastructure",
+        "asking_price": "$47M",
+        "arr": "$3.2M",
+        "stage": "Series A"
+      },
+      "parallelAgentIds": ["financial_analyst", "legal_analyst", "market_analyst"],
+      "sequentialAgentId": "deal_memo",
+      "sampleFile": "apex_capital_guidelines.md",
+      "mementoRules": [
+        {
+          "id": "verdict_first",
+          "label": "Lead with verdict, not background",
+          "description": "Every section must open with a clear conclusion before supporting evidence. No throat-clearing.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "cite_numbers",
+          "label": "Cite specific numbers only",
+          "description": "Every claim must be backed by a specific metric. No qualitative statements without data.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "flag_blockers",
+          "label": "Flag deal-blockers explicitly",
+          "description": "Any issue that could block or reprice the deal must be called out in bold, not buried in prose.",
+          "defaultEnabled": true
+        }
+      ]
+    }
+  ]
+}
