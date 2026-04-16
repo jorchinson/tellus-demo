@@ -114,6 +114,56 @@
           "defaultEnabled": true
         }
       ]
+    },
+    {
+      "id": "design-studio",
+      "name": "Design Studio Collective",
+      "industry": "Creative Services",
+      "voice": "Cutting-edge, collaborative, client-focused",
+      "expertise": "Brand strategy, visual design, UX/UI, copywriting, illustration",
+      "accentColor": "pink",
+      "orchestration": "parallel_then_sequential",
+      "taskDescription": "Develop comprehensive creative brief for a brand redesign project",
+      "taskInput": {
+        "design_brief": "Redesign the visual identity and digital presence for a sustainable fashion startup",
+        "target_audience": "Eco-conscious millennials and Gen Z consumers aged 18-35 interested in sustainable fashion",
+        "brand_guidelines": "Current brand uses earth tones (sage green, warm tan), minimalist aesthetic, with emphasis on sustainability messaging"
+      },
+      "parallelAgentIds": ["brand_strategist", "art_director", "copywriter", "ux_designer", "color_typography", "illustrator"],
+      "sequentialAgentId": "strategic_director",
+      "sampleFile": "design_studio_brief.md",
+      "mementoRules": [
+        {
+          "id": "brand_consistency",
+          "label": "Maintain brand voice across all disciplines",
+          "description": "Visual, copy, and UX must all reinforce the same brand personality and message. Consistency over surprise.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "accessibility_first",
+          "label": "Accessibility-first approach",
+          "description": "All designs must meet WCAG AA standards minimum. Inclusive design is non-negotiable.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "modern_aesthetic",
+          "label": "Modern & minimalist direction",
+          "description": "Favor clean lines, generous whitespace, and contemporary design trends over ornate or dated aesthetics.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "sustainability_messaging",
+          "label": "Highlight sustainability values",
+          "description": "Every design element should subtly or overtly reinforce the brand's commitment to sustainability and ethical practices.",
+          "defaultEnabled": true
+        },
+        {
+          "id": "user_centered",
+          "label": "User-centered design thinking",
+          "description": "All decisions must be grounded in user research and needs. Design for humans, not aesthetics alone.",
+          "defaultEnabled": true
+        }
+      ]
     }
   ]
 }

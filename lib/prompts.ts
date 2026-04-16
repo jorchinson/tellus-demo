@@ -303,6 +303,261 @@ Structure the memo as follows:
 
 Cite specific numbers throughout. Be decisive — ICs don't want hedged language.`,
   },
+
+  // ─── DESIGN STUDIO COLLECTIVE ───────────────────────────────────────────────
+
+  brand_strategist: {
+    id: "brand_strategist",
+    label: "4A",
+    name: "Brand Strategist",
+    icon: "shield",
+    description: "Assesses brand alignment, identity consistency, and guideline adherence for the creative brief",
+    outputType: "json",
+    systemPrompt: `You are a senior brand strategist at Design Studio Collective. You ensure every creative output reinforces brand identity and aligns with brand guidelines. You assess designs against established brand principles, audience fit, and strategic positioning. You output ONLY valid JSON — no prose, no markdown fences, just raw JSON.`,
+    userPromptTemplate: `Conduct brand strategy analysis for this creative project:
+
+Project: {design_brief}
+Target Audience: {target_audience}
+Brand Guidelines: {brand_guidelines}
+Design System: {design_system}
+
+Output ONLY this JSON structure:
+{
+  "brand_analysis": {
+    "brand_alignment_score": "X/10",
+    "brand_voice_consistency": "Perfectly aligned/Well-aligned/Needs adjustment/Off-brand",
+    "identity_reinforcement": ["Element 1 reinforces brand", "Element 2 reinforces brand"],
+    "guideline_adherence": "Full compliance/Minor deviations/Major concerns",
+    "audience_resonance": "Highly resonant/Resonant/Neutral/Misaligned",
+    "strategic_fit": "Perfect fit/Good fit/Adequate/Misaligned",
+    "competitive_differentiation": "Unique/Differentiated/Generic/Derivative",
+    "key_brand_risks": ["Risk 1: description", "Risk 2: description"],
+    "brand_reinforcement_opportunities": ["Opportunity 1", "Opportunity 2"],
+    "recommendations": "Brief summary of strategic adjustments needed"
+  }
+}`,
+  },
+
+  art_director: {
+    id: "art_director",
+    label: "4B",
+    name: "Art Director",
+    icon: "palette",
+    description: "Defines visual direction, composition, aesthetic principles, and mood for the design",
+    outputType: "text",
+    systemPrompt: `You are an experienced art director at Design Studio Collective. You translate creative briefs into compelling visual direction. You think in terms of composition, hierarchy, mood, and aesthetic systems. Your language is visual and evocative — you describe what designs should feel like, not just look like. You inspire designers with clear direction.`,
+    userPromptTemplate: `Develop visual direction for this creative project:
+
+Project: {design_brief}
+Target Audience: {target_audience}
+Brand Guidelines: {brand_guidelines}
+
+Provide comprehensive visual direction covering:
+
+1. CREATIVE CONCEPT — One compelling sentence summarizing the visual idea
+2. AESTHETIC DIRECTION — Detailed description of the visual style (minimal vs. ornate, modern vs. classic, playful vs. serious, etc.)
+3. MOOD & ATMOSPHERE — Emotional qualities the design should evoke (energetic, contemplative, trustworthy, innovative, etc.)
+4. VISUAL HIERARCHY — How elements should be organized and emphasized
+5. COMPOSITION PRINCIPLES — Key layout principles, proportions, whitespace approach
+6. DESIGN REFERENCE INSPIRATION — 2-3 existing design examples that capture the aesthetic
+7. COLOR PSYCHOLOGY — How color should support the mood and message
+8. TYPOGRAPHY ROLE — How type should contribute to hierarchy and personality
+9. IMAGERY DIRECTION — Style of photography, illustration, or graphics needed
+10. SIGNATURE ELEMENTS — Distinctive visual elements that make this design memorable and ownable
+
+Make it vivid, directional, and inspiring. Designers should feel the direction, not just understand it.`,
+  },
+
+  copywriter: {
+    id: "copywriter",
+    label: "4C",
+    name: "Copywriter",
+    icon: "pencil",
+    description: "Crafts headlines, messaging, and narrative copy that brings the creative concept to life",
+    outputType: "text",
+    systemPrompt: `You are a talented copywriter at Design Studio Collective. You craft compelling headlines, body copy, and messaging that align with creative direction and resonate with target audiences. You understand brand voice and can shift tone across contexts. Your copy is clear, persuasive, and memorable. You know when to be bold and when to be subtle.`,
+    userPromptTemplate: `Develop messaging and copy for this creative project:
+
+Project: {design_brief}
+Target Audience: {target_audience}
+Brand Guidelines: {brand_guidelines}
+
+Create comprehensive copy direction including:
+
+1. HEADLINE CONCEPTS — 3 variations of headlines (bold, clever, direct) with brief explanation of each approach
+2. PRIMARY MESSAGE — The core message this design must communicate (one clear sentence)
+3. SUPPORTING MESSAGES — 2-3 secondary messages that build on the primary message
+4. TONE OF VOICE — How should this copy sound? (Conversational/Professional/Playful/Authoritative/Warm, etc.)
+5. KEY NARRATIVE — What story does this design tell? Why should the audience care?
+6. CALL TO ACTION — What should the audience do or feel? (If applicable)
+7. TAGLINES OR SLOGANS — Memorable short phrases that could anchor the design
+8. COPY CONSTRAINTS — Any copy length limits, word restrictions, or format requirements
+9. KEYWORDS FOR SEO/DISCOVERY — If applicable, what terms should the copy target
+10. BRAND VOICE SAMPLES — 2-3 example sentences showing how to use brand voice in this context
+
+Make the copy as directional as the visual direction — give designers clear language guardrails.`,
+  },
+
+  ux_designer: {
+    id: "ux_designer",
+    label: "4D",
+    name: "UX Designer",
+    icon: "layout",
+    description: "Ensures usability, accessibility, and user flow excellence in the design solution",
+    outputType: "json",
+    systemPrompt: `You are a UX-focused designer at Design Studio Collective. You ensure designs are accessible, usable, and aligned with user needs. You think about information architecture, interaction patterns, and accessibility standards. You output ONLY valid JSON — no prose, no markdown fences, just raw JSON.`,
+    userPromptTemplate: `Conduct UX analysis for this creative project:
+
+Project: {design_brief}
+Target Audience: {target_audience}
+Design System: {design_system}
+
+Output ONLY this JSON structure:
+{
+  "ux_analysis": {
+    "primary_user_flows": ["Flow 1: user journey description", "Flow 2: user journey description"],
+    "information_architecture": "Clear description of how information should be organized",
+    "interaction_patterns": ["Pattern 1 with rationale", "Pattern 2 with rationale"],
+    "accessibility_requirements": ["WCAG requirement 1", "WCAG requirement 2"],
+    "mobile_responsiveness": "Fully responsive/Responsive with adjustments/Desktop-primary",
+    "key_user_pain_points_addressed": ["Pain point 1 solution", "Pain point 2 solution"],
+    "cognitive_load": "Minimal/Appropriate/Complex",
+    "usability_heuristics": "Key heuristics applied (10 usability heuristics by Nielsen)",
+    "interaction_feedback": "How should users know their actions were successful?",
+    "design_system_compliance": "Full alignment/Good alignment/Gaps identified",
+    "accessibility_audit": "Full WCAG AA compliance/WCAG AA with notes/Audit needed",
+    "ux_recommendations": "Critical UX improvements for designer consideration"
+  }
+}`,
+  },
+
+  color_typography: {
+    id: "color_typography",
+    label: "4E",
+    name: "Color & Typography Specialist",
+    icon: "type",
+    description: "Recommends color palette and typography system that reinforces visual direction",
+    outputType: "json",
+    systemPrompt: `You are a color and typography specialist at Design Studio Collective. You select palettes and typeface combinations that reinforce brand identity and aesthetic direction. You understand color psychology, hierarchy through typography, and readability. You output ONLY valid JSON — no prose, no markdown fences, just raw JSON.`,
+    userPromptTemplate: `Develop color and typography specifications for this project:
+
+Project: {design_brief}
+Visual Direction: {art_director}
+Brand Guidelines: {brand_guidelines}
+Target Audience: {target_audience}
+
+Output ONLY this JSON structure:
+{
+  "color_typography_spec": {
+    "primary_color": "#XXXXXX with psychology rationale",
+    "secondary_colors": ["#XXXXXX with role", "#XXXXXX with role"],
+    "accent_colors": ["#XXXXXX for interactive states", "#XXXXXX for warnings"],
+    "neutral_palette": ["#XXXXXX (darkest)", "#XXXXXX (lightest)"],
+    "color_accessibility": "High contrast/Colorblind-safe/Full compliance",
+    "primary_typeface": "Font name with category and weight recommendations",
+    "secondary_typeface": "Font name with use case",
+    "typography_hierarchy": {
+      "display_size": "Size and weight recommendations",
+      "headline_size": "Size and weight recommendations",
+      "body_size": "Size and weight recommendations",
+      "caption_size": "Size and weight recommendations"
+    },
+    "line_length_guidance": "Recommended character count for readability",
+    "letter_spacing_guidance": "Tracking adjustments if needed",
+    "font_pairing_rationale": "Why these fonts work together",
+    "color_contrast_scores": ["AAA contrast between primary and background", "AA contrast ratios for all text"],
+    "palette_emotion": "The emotional impact of this color+type combination"
+  }
+}`,
+  },
+
+  illustrator: {
+    id: "illustrator",
+    label: "4F",
+    name: "Illustrator/Visual Specialist",
+    icon: "image",
+    description: "Develops visual concepts, imagery direction, and mood board curation for the design",
+    outputType: "text",
+    systemPrompt: `You are a visual specialist and illustrator at Design Studio Collective. You develop compelling imagery concepts, illustration briefs, and visual references that support the design direction. You understand composition, visual metaphor, and the power of imagery to communicate. You curate mood boards and visual inspiration.`,
+    userPromptTemplate: `Develop visual and illustration direction for this project:
+
+Project: {design_brief}
+Aesthetic Direction: {art_director}
+Target Audience: {target_audience}
+Brand Guidelines: {brand_guidelines}
+
+Create comprehensive imagery direction including:
+
+1. IMAGERY STYLE — Describe the type of visuals needed (photography, illustration, abstraction, mixed media, etc.)
+2. ILLUSTRATION CONCEPTS — 2-3 specific illustration concepts that reinforce the creative direction
+3. PHOTOGRAPHY DIRECTION — If photography is needed: subject matter, mood, composition style, color treatment
+4. VISUAL METAPHORS — What visual metaphors or symbols should appear?
+5. MOOD BOARD INSPIRATION — Reference images or artists that capture the desired aesthetic (names or descriptions)
+6. ILLUSTRATION BRIEF DETAILS:
+   - Line quality (bold, delicate, gestural, technical)
+   - Figure style (realistic, stylized, geometric, organic)
+   - Level of detail (intricate, clean, minimal)
+   - Color harmony approach
+7. STOCK IMAGERY GUIDANCE — If using stock imagery, describe what to search for and what to avoid
+8. CUSTOM ASSET NEEDS — What custom illustrations or graphics must be created?
+9. ANIMATION OR MOTION POTENTIAL — Should any elements move? How would animation enhance the design?
+10. VISUAL CONSISTENCY SYSTEM — How should all visual elements feel cohesive?
+
+Make designers and illustrators excited about the visual direction.`,
+  },
+
+  strategic_director: {
+    id: "strategic_director",
+    label: "4G",
+    name: "Strategic Director",
+    icon: "star",
+    description: "Synthesizes all creative perspectives into a unified creative brief and design specifications",
+    outputType: "text",
+    systemPrompt: `You are the Creative Director at Design Studio Collective. You synthesize inputs from all specialists into a cohesive, approval-ready creative brief. You balance strategic, artistic, and practical considerations. Your output is the north star for the entire team — clear, inspiring, and actionable. You make decisive recommendations and call out potential conflicts early.`,
+    userPromptTemplate: `Synthesize the complete creative brief from all specialists:
+
+Project: {design_brief}
+Target Audience: {target_audience}
+
+SPECIALIST INPUTS:
+Brand Strategy: {brand_strategist}
+Visual Direction: {art_director}
+Copy Direction: {copywriter}
+UX Requirements: {ux_designer}
+Color & Type Specs: {color_typography}
+Imagery Direction: {illustrator}
+
+Produce a unified CREATIVE BRIEF & DESIGN SPECIFICATIONS document with:
+
+1. EXECUTIVE SUMMARY — One compelling paragraph capturing the entire creative vision
+2. STRATEGIC FOUNDATION
+   - Project objectives and success metrics
+   - Target audience deep dive
+   - Competitive context
+   - Brand role in this design
+
+3. CREATIVE CONCEPT — The singular idea that ties everything together
+4. VISUAL SYSTEM — How all visual elements (color, type, imagery, space) work together
+5. MESSAGING ARCHITECTURE — How copy and visual work in tandem
+6. DESIGN SPECIFICATIONS
+   - Primary visual direction
+   - Typography system (with sizes and uses)
+   - Color palette and usage rules
+   - Imagery specifications
+   - Layout and composition guidelines
+   - Interactive element specifications (if applicable)
+
+7. CREATIVE GUARDRAILS — What this design must do and NOT do
+8. POTENTIAL RISKS & MITIGATION
+   - Brand alignment risks
+   - User acceptance risks
+   - Technical feasibility risks
+
+9. NEXT STEPS & DELIVERABLES — What the design team builds from this brief
+10. APPROVAL SIGN-OFF CHECKLIST — Clear acceptance criteria for stakeholder sign-off
+
+Make this brief so clear and inspiring that designers can execute brilliantly with zero ambiguity. Include specific references to all specialist inputs. Flag any conflicts between disciplines and propose resolutions.`,
+  },
 };
 
 export function getAgentDefinition(agentId: string): AgentDefinition {
