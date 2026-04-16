@@ -72,6 +72,8 @@ const ACCENT_ICON_BG: Record<string, string> = {
   amber: "bg-amber-500/15 text-amber-400",
   blue: "bg-blue-500/15 text-blue-400",
   emerald: "bg-emerald-500/15 text-emerald-400",
+  violet: "bg-violet-500/15 text-violet-400",
+  pink: "bg-pink-500/15 text-pink-400",
 };
 
 // Try to parse and render JSON output as a data card
@@ -170,14 +172,14 @@ function AgentRow({
         </div>
 
         <div className="flex items-center gap-2 flex-1 min-w-0">
-          <span className="text-xs font-mono text-slate-600">{agent.label}</span>
-          <span className="text-sm font-semibold text-slate-200">{agent.name}</span>
+          <span className="text-xs font-mono text-slate-600 flex-shrink-0">{agent.label}</span>
+          <span className="text-sm font-semibold text-slate-200 truncate">{agent.name}</span>
           {agent.isParallel && (
-            <span className="text-xs text-slate-600 italic">parallel</span>
+            <span className="text-xs text-slate-600 italic flex-shrink-0">parallel</span>
           )}
         </div>
 
-        <span className={`text-xs font-medium ${
+        <span className={`text-xs font-medium flex-shrink-0 ${
           isRunning ? "text-green-400" :
           isComplete ? "text-emerald-400" :
           "text-slate-600"
